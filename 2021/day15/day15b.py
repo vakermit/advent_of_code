@@ -10,7 +10,7 @@ from colorama import Fore, Back, Style
 
 def wrap(n):
     if n>9:
-        return 1
+        return wrap(n-9)
     else:
         return n
 
@@ -40,7 +40,7 @@ def display(map,hilight=None):
 
 # load the data
 map=[]
-with ( Path(__file__).parent / 'test_input.txt' ).open() as fh:
+with ( Path(__file__).parent / 'input.txt' ).open() as fh:
     for line in fh:
         map.append([int(i) for i in line.strip()] )
 
@@ -55,10 +55,8 @@ for count in range(1,5):
     for row in base:
         map.append([wrap(i+count) for i in row])
 
-display(map)
+# display(map)
 
-
-quit()
 g = nx.DiGraph()
 for y, row in enumerate(map):
     for x, value in enumerate(row):
