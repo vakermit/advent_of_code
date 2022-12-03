@@ -17,6 +17,7 @@ def decode_packet(data, pos=0):
     # print(version, type_id)
 
     if type_id == 4:    # literal value
+        pkt['type']='litereral'
         value = ''
         for i in range(6,len(data),5):
             frag = data[i:i+5]
@@ -28,21 +29,22 @@ def decode_packet(data, pos=0):
         pkt['len'] = i + 5  # fix ?
         return pkt
     else:                # operator
+        pkt['type']='operator'
         len_type_id = pkt['len_type_id'] = int(data[6:7],2)
         if len_type_id:  # sub packet count mode
             child_count = pkt['child_count'] = int(data[7:7+11],2) 
+            child_raw = pkt['child_raw'] = data[7+11:]
         else:            # totatl length count
-            child_count = pkt['child_count'] = int(data[7:7+15],2) 
+            child_len = pkt['child_len'] = int(data[7:7+15],2) 
+            child_raw = pkt['child_raw'] = data[7+15:7+15+child_len]
+        return pkt
 
 
 
 # with ( Path(__file__).parent / 'input.txt' ).open() as fh:
 #     hex_data = fh.readline().strip()
 
-# print(hex_data)
+# result = decode_packet(h2b('D2FE28'))  # literal 2021
 
-# bin_data = h2b(hex_data)
-
-# print(bin_data)
-
-result = decode_packet(h2b('D2FE28'))
+result = decode_packet(h2b('38006F45291200'))  # 
+pprint(result)
