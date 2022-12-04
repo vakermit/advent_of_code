@@ -4,6 +4,7 @@ from os import path
 from pathlib import Path
 from pprint import pprint
 
+
 def h2b(hstring):
     return "".join([bin(int(c, 16))[2:].zfill(4) for c in hstring])
 
@@ -60,9 +61,10 @@ def decode_packet(data):
             pkt["children"] = results
         return rest, pkt
 
-def vsum(x):
-    if 'children' in x: 
-    return
+
+# def vsum(x):
+#     if 'children' in x:
+#     return
 
 
 with (Path(__file__).parent / "input.txt").open() as fh:
@@ -71,7 +73,7 @@ with (Path(__file__).parent / "input.txt").open() as fh:
 data, result = decode_packet(h2b(hex_data))  #
 print(data, result)
 
-print(f"part1 {version_count=}")
+# print(f"part1 {version_count=}")
 
 # result = decode_packet(h2b('D2FE28'))  # literal 2021
 
