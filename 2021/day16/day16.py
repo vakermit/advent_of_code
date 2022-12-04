@@ -5,6 +5,18 @@ from pathlib import Path
 from pprint import pprint
 
 
+class buffer:
+    def __init__(self, data=""):
+        self.data = data
+
+    def getbits(self, n):
+        tmp, self.data = self.data[:n], self.data[n:]
+        return tmp
+
+    def empty(self):
+        return len(self.data) <= 0
+
+
 def h2b(hstring):
     return "".join([bin(int(c, 16))[2:].zfill(4) for c in hstring])
 
