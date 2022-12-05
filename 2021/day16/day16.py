@@ -13,34 +13,33 @@ class buffer:
         tmp, self.data = self.data[:n], self.data[n:]
         return tmp
 
+    def getint(self, n):
+        return int(self.getbits(n), 2)
+
     def empty(self):
-        return len(self.data) <= 0
+        return (len(self.data) <= 0) or (int(self.data, 2) == 0)
 
 
 def h2b(hstring):
     return "".join([bin(int(c, 16))[2:].zfill(4) for c in hstring])
 
 
-def nextbits(i, n):
-    return "".join(next(i) for _ in range(n))
-
-
-def decode_packets(data, count=None):
+def decode_packets(buff, count=None):
     out = []
     pkt_count = 0
-    while data and int(data, 2) != 0:
-        data, pkt = decode_packet(data)
+    while not buff.empty():
+        pkt = decode_packet(buff)
         out.append(pkt)
         pkt_count += 1
         if count and pkt_count >= count:
             break
-    return data, out
+    return out
 
 
-def decode_packet(data):
+def decode_packet(buff):
     pkt = {}
-    version = pkt["version"] = int(data[0:3], 2)
-    type_id = pkt["type_id"] = int(data[3:6], 2)
+    version = pkt["version"] = buff.getint(3)
+    type_id = pkt["type_id"] = buff.getint(3)
 
     # print(data)
     # print(version, type_id)
@@ -48,44 +47,53 @@ def decode_packet(data):
     if type_id == 4:  # literal value
         pkt["type"] = "litereral"
         value = ""
-        for i in range(6, len(data), 5):
-            frag = data[i : i + 5]
+        l = 0
+        while True:
+            frag = buff.getbits(5)
+            l += 5
             # print(i, frag)
             value += frag[1:]
             if frag.startswith("0"):
                 break
         pkt["value"] = int(value, 2)
-        length = pkt["len"] = i + 5  # fix ?
-        return data[length:], pkt
+        pkt["raw"] = value
+        pkt["len"] = l + 6
+        return pkt
     else:  # operator
         pkt["type"] = "operator"
-        len_type_id = pkt["len_type_id"] = int(data[6:7], 2)
+        len_type_id = pkt["len_type_id"] = buff.getint(1)
         if len_type_id:  # sub packet count mode
-            child_count = pkt["child_count"] = int(data[7 : 7 + 11], 2)
-            child_raw = pkt["child_raw"] = data[7 + 11 :]
-            rest, results = decode_packets(child_raw, count=child_count)
-            pkt["children"] = results
-            return rest, pkt
+            child_count = pkt["child_count"] = buff.getint(11)
+            # child_raw = pkt["child_raw"] = data[7 + 11 :]
+            pkt["children"] = decode_packets(buff, count=child_count)
+            return pkt
         else:  # totatl length count
-            child_len = pkt["child_len"] = int(data[7 : 7 + 15], 2)
-            child_raw = pkt["child_raw"] = data[7 + 15 : 7 + 15 + child_len]
-            rest, results = decode_packets(child_raw)
-            pkt["children"] = results
-        return rest, pkt
+            child_len = pkt["child_len"] = buff.getint(15)
+            child_raw = pkt["child_raw"] = buff.getbits(child_len)
+            pkt["children"] = decode_packets(buffer(child_raw))
+        return pkt
 
 
-# def vsum(x):
-#     if 'children' in x:
-#     return
+def vsum(x):
+    if isinstance(x, list):
+        return sum(vsum(i) for i in x)
+    if isinstance(x, dict):
+        if "children" in x:
+            return x["version"] + vsum(x["children"])
+        else:
+            return x["version"]
+    raise Exception(f"unknown type {type(x)}")
 
 
 with (Path(__file__).parent / "input.txt").open() as fh:
     hex_data = fh.readline().strip()
 
-data, result = decode_packet(h2b(hex_data))  #
-print(data, result)
+result = decode_packets(buffer(h2b(hex_data)))  #
+print(result)
 
-# print(f"part1 {version_count=}")
+v = vsum(result)
+
+print(f"part1 {v=}")
 
 # result = decode_packet(h2b('D2FE28'))  # literal 2021
 
