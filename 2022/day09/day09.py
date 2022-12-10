@@ -23,11 +23,10 @@ def polar2rect(theta, r=1):
 
 
 class Rope:
-    def __init__(self, x, y):
-        self.head = (x, y)
-        self.tail = (x, y)
-        self.head_hist = [(x, y)]
-        self.tail_hist = [(x, y)]
+    def __init__(self, x, y, length=2):
+        self.length = length
+        self.pos = [(x, y) for _ in range(length)]
+        self.hist = [[(x, y)] for _ in range(length)]
 
         ## up and right are positive
         self.directions = {d: polar2rect(i * math.pi / 2) for i, d in enumerate("RULD")}
@@ -38,30 +37,42 @@ class Rope:
                 self.move(direction)
         else:
             v = self.directions[direction[0].upper()]
-            self.head = vadd(self.head, v)
-            self.head_hist.append(self.head)
+            head = self.pos[0] = vadd(self.pos[0], v)
+            self.hist[0].append(head)
 
-            if dist(self.head, self.tail) > 1.5:
-                self.tail = vadd(self.head, vmult(v, -1))
-                self.tail_hist.append(self.tail)
+            for i in range(1, self.length):
+                if dist(self.pos[i - 1], self.pos[i]) > 1.5:
+                    curr = self.pos[i]
+                    new = self.pos[i] = vadd(self.pos[i - 1], vmult(v, -1))
+                    self.hist[i].append(new)
 
     def draw(self, size=5):
         for y in range(size - 1, -1, -1):
             for x in range(size):
-                if self.head == (x, y):
-                    c = "H"
-                elif self.tail == (x, y):
-                    c = "t"
+                for i, p in enumerate(self.pos):
+                    if p == (x, y):
+                        if i == 0:
+                            c = "H"
+                            break
+                        elif i == (self.length - 1):
+                            c = "T"
+                            break
+                        else:
+                            c = str(i)
+                            break
                 else:
                     c = "."
                 print(f"{c:3}", end="")
             print()
 
 
-with (Path(__file__).parent / "input.txt").open() as fh:
+with (Path(__file__).parent / "test_input.txt").open() as fh:
     data = [line.strip().split() for line in fh]
 
-r = Rope(0, 0)
+r = Rope(
+    0,
+    0,
+)
 for d, c in data:
     r.move(d, int(c))
 
@@ -69,5 +80,5 @@ for d, c in data:
 # r.move("U", 2)
 # r.draw()
 
-ans = len(set(r.tail_hist))
+ans = len(set(r.hist[-1]))
 print(f"part1 = {ans}")
