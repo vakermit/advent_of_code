@@ -10,8 +10,16 @@ def vadd(a, b):
     return tuple(i + j for i, j in zip(a, b))
 
 
+def vminus(a, b):
+    return tuple(i - j for i, j in zip(a, b))
+
+
 def vmult(a, s):
     return tuple(i * s for i in a)
+
+
+def vscale(a):
+    return tuple(i // abs(i) if i != 0 else 0 for i in a)
 
 
 def dist(a, b):
@@ -43,7 +51,9 @@ class Rope:
             for i in range(1, self.length):
                 if dist(self.pos[i - 1], self.pos[i]) > 1.5:
                     curr = self.pos[i]
-                    new = self.pos[i] = vadd(self.pos[i - 1], vmult(v, -1))
+                    offset = vscale(vminus(self.pos[i - 1], self.pos[i]))
+                    new = self.pos[i] = vadd(curr, offset)
+                    # new = self.pos[i] = vadd(self.pos[i - 1], vmult(v, -1))
                     self.hist[i].append(new)
 
     def draw(self, size=5):
@@ -66,19 +76,26 @@ class Rope:
             print()
 
 
-with (Path(__file__).parent / "test_input.txt").open() as fh:
+with (Path(__file__).parent / "input.txt").open() as fh:
     data = [line.strip().split() for line in fh]
 
-r = Rope(
-    0,
-    0,
-)
-for d, c in data:
-    r.move(d, int(c))
+r = Rope(0, 0)
+r.draw
 
-# r.move("R", 3)
-# r.move("U", 2)
-# r.draw()
+for d, c in data:
+    print(f"\n\n\n{d=} {c=}")
+    r.move(d, int(c))
+    # r.draw()
 
 ans = len(set(r.hist[-1]))
 print(f"part1 = {ans}")
+
+r2 = Rope(0, 0, 10)
+
+for d, c in data:
+    print(f"\n\n\n{d=} {c=}")
+    r2.move(d, int(c))
+    r2.draw()
+
+ans2 = len(set(r2.hist[-1]))
+print(f"part2 = {ans2}")
