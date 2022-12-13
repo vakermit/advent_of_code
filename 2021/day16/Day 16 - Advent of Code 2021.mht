@@ -1,16 +1,16 @@
 From: <Saved by Blink>
 Snapshot-Content-Location: https://adventofcode.com/2021/day/16
 Subject: Day 16 - Advent of Code 2021
-Date: Sat, 3 Dec 2022 18:13:33 -0000
+Date: Tue, 13 Dec 2022 03:12:09 -0000
 MIME-Version: 1.0
 Content-Type: multipart/related;
 	type="text/html";
-	boundary="----MultipartBoundary--FrJMEnRjvhOh9G6Zs8KiWoE96cKavBeunbIYmPdvao----"
+	boundary="----MultipartBoundary--5mRn2S8LDju2kPF5smts2lHyN0p7Cys1I0AGmuB7Xq----"
 
 
-------MultipartBoundary--FrJMEnRjvhOh9G6Zs8KiWoE96cKavBeunbIYmPdvao----
+------MultipartBoundary--5mRn2S8LDju2kPF5smts2lHyN0p7Cys1I0AGmuB7Xq----
 Content-Type: text/html
-Content-ID: <frame-BC79DA9E7E1020A47D2F42FCAFEB336F@mhtml.blink>
+Content-ID: <frame-3153B44516A0711C627D155B42A49AB8@mhtml.blink>
 Content-Transfer-Encoding: quoted-printable
 Content-Location: https://adventofcode.com/2021/day/16
 
@@ -119,22 +119,23 @@ ents">[Events]</a></li><li><a href=3D"https://teespring.com/stores/advent-o=
 f-code" target=3D"_blank">[Shop]</a></li><li><a href=3D"https://adventofcod=
 e.com/2021/settings">[Settings]</a></li><li><a href=3D"https://adventofcode=
 .com/2021/auth/logout">[Log Out]</a></li></ul></nav><div class=3D"user">(an=
-onymous user #277465) <span class=3D"star-count">30*</span></div></div><div=
-><h1 class=3D"title-event">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class=
-=3D"title-event-wrap">/*</span><a href=3D"https://adventofcode.com/2021">20=
-21</a><span class=3D"title-event-wrap">*/</span></h1><nav><ul><li><a href=
-=3D"https://adventofcode.com/2021">[Calendar]</a></li><li><a href=3D"https:=
-//adventofcode.com/2021/support">[AoC++]</a></li><li><a href=3D"https://adv=
-entofcode.com/2021/sponsors">[Sponsors]</a></li><li><a href=3D"https://adve=
-ntofcode.com/2021/leaderboard">[Leaderboard]</a></li><li><a href=3D"https:/=
-/adventofcode.com/2021/stats">[Stats]</a></li></ul></nav></div></header>
+onymous user #277465) <span class=3D"star-count">32*</span></div></div><div=
+><h1 class=3D"title-event">&nbsp;<span class=3D"title-event-wrap">{'year':<=
+/span><a href=3D"https://adventofcode.com/2021">2021</a><span class=3D"titl=
+e-event-wrap">}</span></h1><nav><ul><li><a href=3D"https://adventofcode.com=
+/2021">[Calendar]</a></li><li><a href=3D"https://adventofcode.com/2021/supp=
+ort">[AoC++]</a></li><li><a href=3D"https://adventofcode.com/2021/sponsors"=
+>[Sponsors]</a></li><li><a href=3D"https://adventofcode.com/2021/leaderboar=
+d">[Leaderboard]</a></li><li><a href=3D"https://adventofcode.com/2021/stats=
+">[Stats]</a></li></ul></nav></div></header>
 
 <div id=3D"sidebar">
 <div id=3D"sponsor"><div class=3D"quiet">Our <a href=3D"https://adventofcod=
 e.com/2021/sponsors">sponsors</a> help make Advent of Code possible:</div><=
-div class=3D"sponsor"><a href=3D"https://1password.com/" target=3D"_blank" =
-rel=3D"noopener">1Password</a> - The world's most-loved password manager</d=
-iv></div>
+div class=3D"sponsor"><a href=3D"https://jb.gg/AoC2021tips" target=3D"_blan=
+k" rel=3D"noopener">JetBrains</a> - Get ready to jingle with Advent of Code=
+ in Kotlin! Have fun, learn new things, and win prizes. Believe in magic wi=
+th Kotlin. Happy holidays! https://jb.gg/AoC</div></div>
 </div><!--/sidebar-->
 
 <main>
@@ -298,20 +299,76 @@ five literal values; it has a version sum of <code><em>31</em></code>.</li>
 <p>Decode the structure of your hexadecimal-encoded BITS transmission; <em>=
 what do you get if you add up the version numbers in all packets?</em></p>
 </article>
-<p>To begin, <a href=3D"https://adventofcode.com/2021/day/16/input" target=
-=3D"_blank">get your puzzle input</a>.</p>
-<form method=3D"post" action=3D"https://adventofcode.com/2021/day/16/answer=
-" data-dashlane-rid=3D"d78ca8d4995be9ca" data-form-type=3D"other"><p>Answer=
-: <input type=3D"text" name=3D"answer" autocomplete=3D"off" data-dashlane-r=
-id=3D"90354993fe9aff9b" data-form-type=3D"other"> <input type=3D"submit" va=
-lue=3D"[Submit]" data-dashlane-rid=3D"cd36cbc678d702c0" data-form-type=3D"a=
-ction"></p></form>
+<p>Your puzzle answer was <code>895</code>.</p><article class=3D"day-desc">=
+<h2 id=3D"part2">--- Part Two ---</h2><p>Now that you have the structure of=
+ your transmission decoded, you can calculate the value of the expression i=
+t represents.</p>
+<p>Literal values (type ID <code>4</code>) represent a single number as des=
+cribed above. The remaining type IDs are more interesting:</p>
+<ul>
+<li>Packets with type ID <code>0</code> are <em>sum</em> packets - their va=
+lue is the sum of the values of their sub-packets. If they only have a sing=
+le sub-packet, their value is the value of the sub-packet.</li>
+<li>Packets with type ID <code>1</code> are <em>product</em> packets - thei=
+r value is the result of multiplying together the values of their sub-packe=
+ts. If they only have a single sub-packet, their value is the value of the =
+sub-packet.</li>
+<li>Packets with type ID <code>2</code> are <em>minimum</em> packets - thei=
+r value is the minimum of the values of their sub-packets.</li>
+<li>Packets with type ID <code>3</code> are <em>maximum</em> packets - thei=
+r value is the maximum of the values of their sub-packets.</li>
+<li>Packets with type ID <code>5</code> are <em>greater than</em> packets -=
+ their value is <em>1</em> if the value of the first sub-packet is greater =
+than the value of the second sub-packet; otherwise, their value is <em>0</e=
+m>. These packets always have exactly two sub-packets.</li>
+<li>Packets with type ID <code>6</code> are <em>less than</em> packets - th=
+eir value is <em>1</em> if the value of the first sub-packet is less than t=
+he value of the second sub-packet; otherwise, their value is <em>0</em>. Th=
+ese packets always have exactly two sub-packets.</li>
+<li>Packets with type ID <code>7</code> are <em>equal to</em> packets - the=
+ir value is <em>1</em> if the value of the first sub-packet is equal to the=
+ value of the second sub-packet; otherwise, their value is <em>0</em>. Thes=
+e packets always have exactly two sub-packets.</li>
+</ul>
+<p>Using these rules, you can now work out the value of the outermost packe=
+t in your BITS transmission.</p>
+<p>For example:</p>
+<ul>
+<li><code>C200B40A82</code> finds the sum of <code>1</code> and <code>2</co=
+de>, resulting in the value <code><em>3</em></code>.</li>
+<li><code>04005AC33890</code> finds the product of <code>6</code> and <code=
+>9</code>, resulting in the value <code><em>54</em></code>.</li>
+<li><code>880086C3E88112</code> finds the minimum of <code>7</code>, <code>=
+8</code>, and <code>9</code>, resulting in the value <code><em>7</em></code=
+>.</li>
+<li><code>CE00C43D881120</code> finds the maximum of <code>7</code>, <code>=
+8</code>, and <code>9</code>, resulting in the value <code><em>9</em></code=
+>.</li>
+<li><code>D8005AC2A8F0</code> produces <code>1</code>, because <code>5</cod=
+e> is less than <code>15</code>.</li>
+<li><code>F600BC2D8F</code> produces <code>0</code>, because <code>5</code>=
+ is not greater than <code>15</code>.</li>
+<li><code>9C005AC2F8F0</code> produces <code>0</code>, because <code>5</cod=
+e> is not equal to <code>15</code>.</li>
+<li><code>9C0141080250320F1802104A08</code> produces <code>1</code>, becaus=
+e <code>1</code> + <code>3</code> =3D <code>2</code> * <code>2</code>.</li>
+</ul>
+<p><em>What do you get if you evaluate the expression represented by your h=
+exadecimal-encoded BITS transmission?</em></p>
+</article>
+<p>Your puzzle answer was <code>1148595959144</code>.</p><p class=3D"day-su=
+ccess">Both parts of this puzzle are complete! They provide two gold stars:=
+ **</p>
+<p>At this point, you should <a href=3D"https://adventofcode.com/2021">retu=
+rn to your Advent calendar</a> and try another puzzle.</p>
+<p>If you still want to see it, you can <a href=3D"https://adventofcode.com=
+/2021/day/16/input" target=3D"_blank">get your puzzle input</a>.</p>
 <p>You can also <span class=3D"share">[Share<span class=3D"share-content">o=
 n
-  <a href=3D"https://twitter.com/intent/tweet?text=3D%22Packet+Decoder%22+%=
-2D+Day+16+%2D+Advent+of+Code+2021&amp;url=3Dhttps%3A%2F%2Fadventofcode%2Eco=
-m%2F2021%2Fday%2F16&amp;related=3Dericwastl&amp;hashtags=3DAdventOfCode" ta=
-rget=3D"_blank">Twitter</a>
+  <a href=3D"https://twitter.com/intent/tweet?text=3DI%27ve+completed+%22Pa=
+cket+Decoder%22+%2D+Day+16+%2D+Advent+of+Code+2021&amp;url=3Dhttps%3A%2F%2F=
+adventofcode%2Ecom%2F2021%2Fday%2F16&amp;related=3Dericwastl&amp;hashtags=
+=3DAdventOfCode" target=3D"_blank">Twitter</a>
   <a target=3D"_blank">Mastodon</a></span>]</span> this puzzle.</p>
 </main>
 
@@ -320,7 +377,7 @@ rget=3D"_blank">Twitter</a>
 <!-- /ga -->
 
 </body></html>
-------MultipartBoundary--FrJMEnRjvhOh9G6Zs8KiWoE96cKavBeunbIYmPdvao----
+------MultipartBoundary--5mRn2S8LDju2kPF5smts2lHyN0p7Cys1I0AGmuB7Xq----
 Content-Type: text/css
 Content-Transfer-Encoding: quoted-printable
 Content-Location: https://fonts.googleapis.com/css?family=Source+Code+Pro:300&subset=latin,latin-ext
@@ -366,7 +423,7 @@ Rpg3hIP6sJ7fM7PqPMcMnZFqUwX28DJKQtMlrTFcZZJmOpw.woff2") format("woff2"); un=
 icode-range: U+0-FF, U+131, U+152-153, U+2BB-2BC, U+2C6, U+2DA, U+2DC, U+20=
 00-206F, U+2074, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+=
 FFFD; }
-------MultipartBoundary--FrJMEnRjvhOh9G6Zs8KiWoE96cKavBeunbIYmPdvao----
+------MultipartBoundary--5mRn2S8LDju2kPF5smts2lHyN0p7Cys1I0AGmuB7Xq----
 Content-Type: text/css
 Content-Transfer-Encoding: quoted-printable
 Content-Location: https://adventofcode.com/static/style.css?30
@@ -682,7 +739,7 @@ margin: 0px 0.5em; text-align: center; }
 .sponsors { width: 46em; }
 
 .sponsor { margin: 1em 0px; }
-------MultipartBoundary--FrJMEnRjvhOh9G6Zs8KiWoE96cKavBeunbIYmPdvao----
+------MultipartBoundary--5mRn2S8LDju2kPF5smts2lHyN0p7Cys1I0AGmuB7Xq----
 Content-Type: text/css
 Content-Transfer-Encoding: quoted-printable
 Content-Location: https://adventofcode.com/static/highcontrast.css?0
@@ -696,4 +753,4 @@ a { color: rgb(0, 0, 255) !important; text-decoration: underline !important=
 ; }
 
 em { font-weight: 900 !important; }
-------MultipartBoundary--FrJMEnRjvhOh9G6Zs8KiWoE96cKavBeunbIYmPdvao------
+------MultipartBoundary--5mRn2S8LDju2kPF5smts2lHyN0p7Cys1I0AGmuB7Xq------

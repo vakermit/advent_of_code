@@ -4,6 +4,13 @@ from os import path
 from pathlib import Path
 from pprint import pprint
 
+from functools import reduce
+import operator
+
+
+def product(a):
+    return reduce(operator.mul, a, 1)
+
 
 class buffer:
     def __init__(self, data=""):
@@ -85,6 +92,31 @@ def vsum(x):
     raise Exception(f"unknown type {type(x)}")
 
 
+def decode(x):
+    if isinstance(x, list):
+        return [decode(i) for i in x]
+    if isinstance(x, dict):
+        if x["type_id"] == 4:
+            return x["value"]
+        if "children" in x:
+            vals = x["children_values"] = decode(x["children"])
+            match x["type_id"]:
+                case 0:
+                    return sum(vals)
+                case 1:
+                    return product(vals)
+                case 2:
+                    return min(vals)
+                case 3:
+                    return max(vals)
+                case 5:
+                    return int(vals[0] > vals[1])
+                case 6:
+                    return int(vals[0] < vals[1])
+                case 7:
+                    return int(vals[0] == vals[1])
+
+
 with (Path(__file__).parent / "input.txt").open() as fh:
     hex_data = fh.readline().strip()
 
@@ -93,7 +125,11 @@ print(result)
 
 v = vsum(result)
 
-print(f"part1 {v=}")
+print(f"part1 = {v}")
+
+ans2 = decode(result)
+
+print(f"part2 = {ans2}")
 
 # result = decode_packet(h2b('D2FE28'))  # literal 2021
 
