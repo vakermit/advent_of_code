@@ -1,7 +1,12 @@
 import math
 import random
+import json
 
 from datetime import datetime
+
+
+def hashstate(state):
+    return json.dumps(state, sort_keys=True)
 
 
 class MCTS:
@@ -12,8 +17,7 @@ class MCTS:
         self.roots = {}
 
     def search(self, state):
-        self.roots[state] = Node(state)
-        root = self.roots[state]
+        self.roots[hashstate(state)] = root = Node(state)
 
         if self.time_limit:
             time_limit = datetime.now() + self.time_limit
@@ -46,6 +50,7 @@ class MCTS:
                 break
             if self.iteration_limit:
                 iteration_limit -= 1
+                # print(iteration_limit)
 
         return self.best_move(root)
 
@@ -134,7 +139,8 @@ class Node:
 
 class Game:
     def __init__(self):
-        self.initial_state = None  # Set this to the initial state of the game
+        # Set this to the initial state of the game
+        self.initial_state = None
 
     def valid_moves(self, state):
         """Return a list of valid moves that can be made from the given state."""
