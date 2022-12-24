@@ -14,17 +14,20 @@ class MCTS:
         self.game = game
         self.time_limit = time_limit
         self.iteration_limit = iteration_limit
-        self.roots = {}
+        self.roots = []
 
     def search(self, state):
-        self.roots[hashstate(state)] = root = Node(state)
+        # self.roots[hashstate(state)] = root = Node(state)
+        root = Node(state)
+        self.roots.append(root)
 
-        if self.time_limit:
-            time_limit = datetime.now() + self.time_limit
-        if self.iteration_limit:
-            iteration_limit = self.iteration_limit
+        # if self.time_limit:
+        #     time_limit = datetime.now() + self.time_limit
+        # if self.iteration_limit:
+        #     iteration_limit = self.iteration_limit
 
-        while True:
+        # while True:
+        for iteration in range(2000):
             node = root
             state = node.state
 
@@ -44,13 +47,13 @@ class MCTS:
             rollout_result = self.rollout(state)
             self.backpropagate(node, rollout_result)
 
-            if self.time_limit and datetime.now() > time_limit:
-                break
-            if self.iteration_limit and iteration_limit <= 0:
-                break
-            if self.iteration_limit:
-                iteration_limit -= 1
-                # print(iteration_limit)
+            # if self.time_limit and datetime.now() > time_limit:
+            #     break
+            # if self.iteration_limit and iteration_limit <= 0:
+            #     break
+            # if self.iteration_limit:
+            #     iteration_limit -= 1
+            #     # print(iteration_limit)
 
         return self.best_move(root)
 
