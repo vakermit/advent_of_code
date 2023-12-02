@@ -80,4 +80,4 @@ if __name__ == "__main__":
     baseurl = "https://adventofcode.com/"
     cookies = chrome_cookies(baseurl)
 
-    get_day(1, 2023)
+    get_day(3, 2023)
