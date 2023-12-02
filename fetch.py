@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 
+import re
 import requests
 
 # import requests_cache
@@ -9,6 +10,26 @@ from datetime import timedelta
 from pycookiecheat import chrome_cookies
 from bs4 import BeautifulSoup
 from html2text import html2text
+
+
+def move_web_archives(srcpath=None):
+    if not srcpath:
+        srcpath = Path.home() / "Downloads"
+    re_mht = re.compile(r"Day (\d+) \- Advent of Code (20\d{2})")
+
+    for file in srcpath.glob("*Advent*.mht*"):
+        if not (m := re_mht.match(file.stem)):
+            continue
+
+        day, year = (int(i) for i in m.groups())
+        daypath = Path(__file__).parent / f"{year}" / f"day{day:02}"
+        dest = daypath / file.name
+        daypath.mkdir(exist_ok=True)
+
+        print(f"found web archive for day {day} of {year}")
+        print(f"moving {file} --> {dest}")
+
+        file.rename(dest)
 
 
 def copy_file(src, dest, parents=True):
@@ -80,4 +101,8 @@ if __name__ == "__main__":
     baseurl = "https://adventofcode.com/"
     cookies = chrome_cookies(baseurl)
 
-    get_day(3, 2023)
+    move_web_archives()
+
+    # get_day(3, 2023)
+
+    get_day(3, 2015)
