@@ -1,6 +1,8 @@
 # Created by https://www.toptal.com/developers/gitignore/api/osx,python,terraform,vim,macos,azurefunctions,azurite,visualstudiocode
 # Edit at https://www.toptal.com/developers/gitignore?templates=osx,python,terraform,vim,macos,azurefunctions,azurite,visualstudiocode
 
+.http_cache
+
 ### AzureFunctions ###
 # Azure Functions localsettings file
 local.settings.json

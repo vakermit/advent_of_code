@@ -4,5 +4,9 @@
 from pathlib import Path
 from pprint import pprint
 
-with (Path(__file__).parent / "input.txt").open() as fh:
+input_file = Path(__file__).parent / "input.txt"
+
+with input_file.open() as fh:
     data = [line.strip().split() for line in fh]
+
+print(data)
