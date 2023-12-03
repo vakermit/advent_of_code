@@ -15,7 +15,7 @@ digits = [str(i) for i in range(1, 10)]
 redigits = re.compile("(" + ("|".join(digits + word_digits)) + ")")
 # rerdigits = re.compile("(" + ("|".join(rdigits)) + ")")
 
-#  issue was that  eightwo   share the t.....   answer would be 82  not 8wo  ###
+#  issue was that  eightwo   share the t.....   answer would be 82  not 8wo
 
 sum = 0
 for item in data:
