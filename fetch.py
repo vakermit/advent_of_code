@@ -104,6 +104,6 @@ if __name__ == "__main__":
 
     move_web_archives()
 
-    get_day(5, 2024)
+    get_day(6, 2024)
 
     # get_day(5, 2015)
