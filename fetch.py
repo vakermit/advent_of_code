@@ -108,4 +108,4 @@ if __name__ == "__main__":
     #     print(f"day {day}")
     #     get_day(day, 2024)
 
-    # get_day(5, 2015)
+    get_day(1, 2025)
