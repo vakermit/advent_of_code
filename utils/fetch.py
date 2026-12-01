@@ -12,6 +12,8 @@ from pycookiecheat import chrome_cookies
 from bs4 import BeautifulSoup
 from html2text import html2text
 
+REPO_ROOT = Path(__file__).parent.parent
+
 
 def move_web_archives(srcpath=None):
     if not srcpath:
@@ -23,7 +25,7 @@ def move_web_archives(srcpath=None):
             continue
 
         day, year = (int(i) for i in m.groups())
-        daypath = Path(__file__).parent / f"{year}" / f"day{day:02}"
+        daypath = REPO_ROOT / f"{year}" / f"day{day:02}"
         dest = daypath / file.name
         daypath.mkdir(exist_ok=True)
 
@@ -45,8 +47,8 @@ def copy_file(src, dest, parents=True):
 
 def get_day(day, year, useCached=False):
     url = f"https://adventofcode.com/{year}/day/{day}"
-    daypath = Path(__file__).parent / f"{year}" / f"day{day:02}"
-    template = Path(__file__).parent / "templates" / "day.py"
+    daypath = REPO_ROOT / f"{year}" / f"day{day:02}"
+    template = REPO_ROOT / "templates" / "day.py"
     cachefile = daypath / ".cache" / f"adventofcode_{year}_{day:02}.html"
 
     print(f"{daypath=}")
@@ -108,4 +110,4 @@ if __name__ == "__main__":
     #     print(f"day {day}")
     #     get_day(day, 2024)
 
-    get_day(4, 2025)
+    get_day(1, 2026)
