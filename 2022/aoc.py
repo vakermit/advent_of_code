@@ -7,14 +7,11 @@ from pathlib import Path
 from pycookiecheat import chrome_cookies
 import requests
 
-chrome_profile = Path("/Users/REDACTED/Library/Application Support/Google/Chrome/Profile 1")
-
-
 def make_day(day, year=2022):
     base_url = f"https://adventofcode.com/{year}/day/{day}"
 
     sess = requests.Session()
-    cookies = chrome_cookies(base_url, cookie_file=chrome_profile / "Cookies")
+    cookies = chrome_cookies(base_url)
     sess.cookies.update(cookies)
 
     question = sess.get(base_url)
